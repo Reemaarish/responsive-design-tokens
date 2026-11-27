@@ -41,13 +41,13 @@ The project demonstrates mobile-first design, CSS custom properties, CSS Grid, F
 ## Responsive Demo
 
 ### Mobile View
-![Mobile Dashboard](screenshots/mobile-320.png)
+![Mobile 320px](mobile-320.png.png)
 
 ### Tablet View
-![Tablet Dashboard](screenshots/tablet-768.png)
+![Tablet 768px](mobile-768.png.png)
 
 ### Desktop View
-![Desktop Dashboard](screenshots/desktop-1440.png)
+![Desktop 1440px](mobile-1440.png.png)
 
 ## Live Demo
 
