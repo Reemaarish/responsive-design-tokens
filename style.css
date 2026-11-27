@@ -1,0 +1,279 @@
+/* 1. DESIGN TOKENS */
+:root {
+  --primary: #6c63ff;
+  --primary-dark: #5148d8;
+  --background: #f4f6fc;
+  --surface: #ffffff;
+  --text: #20243a;
+  --muted: #737b91;
+  --border: #e5e8f2;
+
+  --font-body: Arial, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow: 0 8px 30px rgba(35, 45, 90, 0.08);
+  --transition: 0.25s ease;
+}
+
+/* 2. DARK THEME */
+[data-theme="dark"] {
+  --background: #151725;
+  --surface: #222538;
+  --text: #f4f5ff;
+  --muted: #a4abc4;
+  --border: #363b55;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. BASE STYLES */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background: var(--background);
+  color: var(--text);
+  transition: background var(--transition),
+              color var(--transition);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 4. MOBILE-FIRST DASHBOARD */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.theme-toggle {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: white;
+  transition: background var(--transition),
+              transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.sidebar h2 {
+  width: 100%;
+  font-size: var(--text-base);
+}
+
+.sidebar p {
+  margin: 0;
+}
+
+.main-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.welcome {
+  padding: var(--space-4);
+  background: linear-gradient(135deg, var(--primary), #a18aff);
+  color: white;
+  border-radius: var(--radius-lg);
+}
+
+.welcome p {
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.card {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(35, 45, 90, 0.14);
+}
+
+.card h3 {
+  font-size: var(--text-base);
+}
+
+.metric {
+  color: var(--primary);
+  font-size: var(--text-xl);
+  font-weight: bold;
+  margin-bottom: var(--space-1);
+}
+
+.activity p {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 5. GLASSMORPHISM */
+.topbar,
+.sidebar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 6. TABLET — 768px */
+@media (min-width: 768px) {
+  .dashboard {
+    grid-template-columns: 200px minmax(0, 1fr);
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sidebar h2 {
+    width: auto;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 7. DESKTOP — 1024px */
+@media (min-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 220px minmax(0, 1fr);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: var(--space-5);
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 8. LARGE DESKTOP — 1440px */
+@media (min-width: 1440px) {
+  .dashboard {
+    padding: 2.5rem;
+  }
+
+  .main-content {
+    gap: var(--space-5);
+  }
+}
+
+/* 9. SMALL MOBILE — 320px */
+@media (max-width: 320px) {
+  .dashboard {
+    padding: var(--space-2);
+  }
+
+  .topbar,
+  .card,
+  .welcome {
+    padding: var(--space-3);
+  }
+
+  .topbar h1 {
+    font-size: var(--text-base);
+  }
+}
+
+/* 10. PREVENT HORIZONTAL SCROLL */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
